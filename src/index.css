@@ -1,0 +1,176 @@
+/* Monochrome theme: overrides Bootstrap's colour variables, so the normal
+   Bootstrap class names (btn-primary, text-secondary, bg-light...) stay in use. */
+
+:root {
+  --ink: #111111;
+  --ink-soft: #333333;
+  --muted: #5c5c5c;
+  --line: #dcdcdc;
+  --surface: #ffffff;
+  --canvas: #f4f4f4;
+
+  --bs-body-color: var(--ink);
+  --bs-body-color-rgb: 17, 17, 17;
+  --bs-primary: var(--ink);
+  --bs-primary-rgb: 17, 17, 17;
+  --bs-secondary: var(--muted);
+  --bs-secondary-rgb: 92, 92, 92;
+  --bs-secondary-color: var(--muted);
+  --bs-danger: var(--ink);
+  --bs-danger-rgb: 17, 17, 17;
+  --bs-dark-rgb: 17, 17, 17;
+  --bs-light-rgb: 244, 244, 244;
+  --bs-tertiary-bg: var(--canvas);
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--ink);
+  --bs-link-color-rgb: 17, 17, 17;
+  --bs-link-hover-color: #555555;
+  --bs-link-hover-color-rgb: 85, 85, 85;
+  --bs-focus-ring-color: rgba(17, 17, 17, 0.2);
+  --bs-form-valid-color: var(--ink);
+  --bs-form-valid-border-color: var(--ink);
+  --bs-form-invalid-color: var(--ink);
+  --bs-form-invalid-border-color: var(--ink);
+}
+
+body {
+  background-color: var(--canvas);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Buttons */
+
+.btn {
+  --bs-btn-focus-shadow-rgb: 110, 110, 110;
+}
+
+.btn-close {
+  --bs-btn-close-focus-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.btn-primary,
+.btn-dark,
+.btn-danger,
+.btn-success,
+.btn-warning {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--ink-soft);
+  --bs-btn-hover-border-color: var(--ink-soft);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #000000;
+  --bs-btn-active-border-color: #000000;
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: #6e6e6e;
+  --bs-btn-disabled-border-color: #6e6e6e;
+}
+
+.btn-outline-dark,
+.btn-outline-light {
+  --bs-btn-hover-border-color: var(--ink);
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #000000;
+}
+
+/* Forms */
+
+.form-control:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+/* Without red, errors are shown with a heavier border and bolder text. */
+.form-control.is-invalid {
+  border-width: 2px;
+  background-image: none;
+  padding-right: 1rem;
+}
+
+.invalid-feedback {
+  font-weight: 600;
+}
+
+.invalid-feedback::before {
+  content: "! " / "";
+}
+
+/* Navbar */
+
+.app-navbar {
+  background-color: #000000;
+}
+
+.app-navbar .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+/* Photo upload */
+
+.photo-preview {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border: 1px dashed var(--muted);
+  border-radius: 50%;
+  background-color: var(--canvas);
+  object-fit: cover;
+}
+
+img.photo-preview {
+  border-style: solid;
+}
+
+/* User list */
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--ink);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.user-table > :not(caption) > * > * {
+  padding: 0.875rem 1rem;
+}
+
+.badge-outline {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+/* Dialog */
+
+.app-dialog {
+  width: min(480px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  border: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.app-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+}
